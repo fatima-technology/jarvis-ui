@@ -710,7 +710,7 @@ html.wallmode #home{background:rgba(255,255,255,var(--veil,.55))}
       <button class="btn" type="button" id="checkUpdate">UPDATE CHECK KARO</button>
       <div class="hint">Design updates khud download ho jate hain; APK dobara install nahi karna parta. Naya design agli dafa Jarvis khulne par chalta hai.</div>
     </div>
-    <div class="hint" id="setVersion" style="text-align:center;padding-top:6px">FATIMA-TECH Launcher · v4.8</div>
+    <div class="hint" id="setVersion" style="text-align:center;padding-top:6px">FATIMA-TECH Launcher · v4.9</div>
   </div>
   <div class="setsave" id="setSaveBar" hidden><button class="btn" type="button" id="saveSettings">SAVE</button></div>
 </section>
@@ -754,6 +754,11 @@ html.wallmode #home{background:rgba(255,255,255,var(--veil,.55))}
   <button type="button" class="vh-x" id="vhChat" aria-label="Open full chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
 </div>
 <div id="whatsNew" role="dialog" aria-modal="true" aria-label="What's new" hidden><div class="wn-box" id="wnBox"></div></div>
+<div id="updateBar" hidden style="position:fixed;left:14px;right:14px;bottom:18px;z-index:90;background:#fff;border:2px solid #0aa5e8;border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,90,140,.25);display:none;align-items:center;gap:12px">
+  <div style="flex:1"><b id="updateBarTitle" style="display:block;font-size:16px">Jarvis ka naya design aa gaya hai</b><span style="font-size:13px;opacity:.75">Install nahi karna parega — button dabate hi lag jayega.</span></div>
+  <button class="btn" type="button" id="updateNowBtn" style="width:auto;padding:12px 18px">UPDATE KARO</button>
+  <button type="button" id="updateLaterBtn" aria-label="Baad mein" style="background:none;border:none;font-size:20px;padding:6px">×</button>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2717,7 +2722,7 @@ html.wallmode #home{background:rgba(255,255,255,var(--veil,.55))}
     $('tlExample').textContent = tlExample();
   }
   /* ---------- Features list & "Kya naya hai" after every update ---------- */
-  var APP_VER = '4.8';
+  var APP_VER = '4.9';
   var FEATURES = [
     ['JARVIS AAWAZ', ['"Jarvis" (ya aap ka rakha naam) bol kar hukum dein — Urdu, Roman Urdu, English, Hindi', 'Apps kholna, naam se call / WhatsApp / SMS, alarm, timer, torch, Google search', 'Contacts aur apps phone ke andar dhoondna ("Ali ka number batao")', 'Sirf wohi karti hai jo kaha; shak ho to "Haan / Nahi" poochti hai', 'Poori baat sun kar kaam; ruk ruk kar bolein to intezar karti hai', 'Doosri apps mein bhi "Hey Jarvis" (Settings → Sunna)']],
     ['AI DIMAGH', ['Sawalon ke jawab: Gemini, Groq, ChatGPT, Claude, DeepSeek, OpenRouter (kai keys, ek band ho to doosri)', 'Jawab bol kar sunati hai (Urdu aurat ki aawaz), chat history save / delete', 'Fast mode: chhote aur tez jawab']],
@@ -2727,6 +2732,7 @@ html.wallmode #home{background:rgba(255,255,255,var(--veil,.55))}
     ['BATTERY', ['Doosri app khulte hi launcher ruk jata hai', 'Battery Saver: 20% se kam par animations band']]
   ];
   var CHANGES = [
+    ['4.9', ['Update button: naya design download ho jaye to neeche UPDATE KARO button ata hai — dabate hi naya design chal jata hai, app dobara install nahi karni parti, Jarvis band bhi nahi hota']],
     ['4.8', ['Shell update: ab design aur screen updates internet se khud download ho jate hain — APK bar bar install nahi karna parega', 'Settings → About mein UPDATE CHECK KARO button: abhi check karke bata deta hai', 'Net na ho ya download adhoora ho to purana design hi chalta rehta hai, Jarvis band nahi hota']],
     ['4.7', ['Settings → Wallpapers: gallery se apni tasveer Jarvis home ka background banayein (sirf isi phone par rehti hai, phone ka wallpaper nahi badalta)', 'Har phone ka apna data: doosre phone par lagayein to wahan ki settings, chat aur wallpaper alag rahenge', 'Hifazat behtar: Jarvis ke andar bahar ki website nahi khul sakti, aur build ke waqt mohar (signing key) ki jaanch khud hoti hai']],
     ['4.6', ['Pickup anti-theft alarm: arm guard, put phone down, motion detection triggers loud alarm and vibration', 'Chat history and short AI context encrypted locally with Android Keystore; plaintext fallback removed', 'Privacy setting controls whether recent chat context is sent to cloud AI; current AI prompt still goes to selected provider']],
@@ -2910,6 +2916,9 @@ html.wallmode #home{background:rgba(255,255,255,var(--veil,.55))}
   }
   $('showNews').addEventListener('click', function () { showWhatsNew('0'); });
   $('checkUpdate').addEventListener('click', function () { if (A) { toast('Update check ho raha hai…'); bridge('checkUiUpdateNow'); } else toast('Update check install hui app mein chalta hai.'); });
+  window.onUiUpdateReady = function (ver) { $('updateBarTitle').textContent = 'Jarvis ka naya design (v' + ver + ') aa gaya hai'; $('updateBar').style.display = 'flex'; };
+  $('updateNowBtn').addEventListener('click', function () { $('updateBar').style.display = 'none'; toast('Update lag raha hai…'); if (A) bridge('applyUiUpdate'); });
+  $('updateLaterBtn').addEventListener('click', function () { $('updateBar').style.display = 'none'; toast('Theek hai — agli dafa khulne par naya design chalega.'); });
 
   function syncTlLs() { if (A) bridge('setTlLockScreen', !!(S.tlOn && S.owner && S.tlLs)); }
   $('tlLsAllow').addEventListener('click', function () { if (A) bridge('askOverlay'); });
