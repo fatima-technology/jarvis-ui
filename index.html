@@ -87,7 +87,7 @@ html.saver .scan{display:none}
 .reactor svg{position:absolute;inset:0;width:100%;height:100%}
 .reactor .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 #clock{font-size:clamp(24px,8vw,32px);font-weight:600;line-height:1;color:var(--ink);text-shadow:0 0 14px rgba(var(--accent-rgb),.35);white-space:nowrap}
-#clock small{font-size:.5em;font-weight:600;margin-left:2px}
+#clock small{font-size:.48em;font-weight:600;margin-left:5px;opacity:.65;letter-spacing:1px}
 #ampm{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--accent-text)}
 #date{font-size:13px;font-weight:700;letter-spacing:3px;color:var(--accent-text)}
 .card.warn{border-width:1.5px;border-color:var(--accent)}
@@ -114,6 +114,15 @@ html.saver .scan{display:none}
 .app:active .ic{transform:scale(.9)}
 .empty-fav{grid-column:1/-1;text-align:center;font-size:14px;font-weight:600;color:var(--muted);padding:14px 4px}
 .handle{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:3px;cursor:pointer;padding:6px}
+.quickrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.qtile2{border:none;border-radius:18px;padding:13px 4px 11px;color:#fff;font:700 13px Rajdhani,sans-serif;letter-spacing:.6px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;box-shadow:0 8px 18px rgba(0,60,100,.18)}
+.qtile2:active{transform:scale(.96)}
+.qtile2 svg{width:24px;height:24px}
+.q-torch{background:linear-gradient(135deg,#f59e0b,#f97316)}
+.q-wa{background:linear-gradient(135deg,#22c55e,#0e9f6e)}
+.q-cam{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
+.q-set{background:linear-gradient(135deg,#0aa5e8,#2563eb)}
+@media (max-height:800px){.qtile2{padding:9px 4px 8px;font-size:12px}.qtile2 svg{width:20px;height:20px}.quickrow{margin-top:10px}}
 .dock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:10px 8px;border-radius:26px;border:1px solid rgba(var(--accent-rgb),.45);background:#fff;box-shadow:0 0 26px rgba(var(--accent-rgb),.1)}
 .dock .nm{display:none}
 
@@ -378,6 +387,12 @@ html.wallmode #home{background:rgba(255,255,255,var(--veil,.55))}
   </button>
 
   <div class="grid" id="favGrid"></div>
+  <div class="quickrow" aria-label="Quick actions">
+    <button class="qtile2 q-torch" type="button" id="qaTorch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10v5l-3 4v11h-4V11L7 7zM12 14v2"/></svg>TORCH</button>
+    <button class="qtile2 q-wa" type="button" id="qaWhats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>WHATSAPP</button>
+    <button class="qtile2 q-cam" type="button" id="qaCamera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>CAMERA</button>
+    <button class="qtile2 q-set" type="button" id="qaSettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>SETTINGS</button>
+  </div>
   <div style="flex:1"></div>
   <button class="handle" id="openDrawer" type="button">
     <svg width="28" height="12" viewBox="0 0 28 12" aria-hidden="true"><path d="M3 10 L14 3 L25 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
@@ -688,7 +703,7 @@ html.wallmode #home{background:rgba(255,255,255,var(--veil,.55))}
       <span class="label">CHAT HISTORY KITNI DER SAVE RAHE</span>
       <div class="chips" id="chatKeepChips"></div>
       <span class="label" style="margin-top:10px">GEMINI / CLOUD AI DATA SHARING</span>
-      <div class="hint">Current question is sent to the selected AI provider whenever you ask an AI question. Choose whether recent chat history is also sent for context. Off = only the current question; On = current question plus recent chat context. This does not make cloud processing local.</div>
+      <div class="hint">Jab aap AI se sawal poochte hain to woh sawal chuni hui AI company ko jata hai. Yahan chunein ke pichli chat bhi sath jaye ya nahi. Off = sirf abhi wala sawal; On = sawal ke sath pichli chat ka khulasa bhi. Ye cloud hai, phone ke andar wala kaam nahi.</div>
       <div class="chips" id="cloudContextChips"></div>
       <div class="aisum" id="cloudContextStatus"></div>
       <span class="label" style="margin-top:10px">PRIVATE PERSONAL MEMORY</span>
@@ -697,7 +712,7 @@ html.wallmode #home{background:rgba(255,255,255,var(--veil,.55))}
       <button class="btn ghost" type="button" id="savePersonalMemory">SAVE PRIVATE MEMORY</button>
       <div class="aisum" id="personalMemoryStatus"></div>
       <span class="label" style="margin-top:10px">ANTI-THEFT PICKUP ALARM</span>
-      <div class="hint">Arm the guard, then place your phone down within 10 seconds. If it detects movement/pickup, a loud alarm and vibration start. A permanent notification stays visible while armed. Motion detection can occasionally trigger from bumps or strong vibration.</div>
+      <div class="hint">Guard on karke 10 second ke andar phone rakh dein. Koi phone uthaye ya hilaye to zor ka alarm aur vibration shuru ho jayega. Guard on rehne tak notification dikhta rahega. Zor ke jhatke ya vibration se kabhi kabhar khud bhi baj sakta hai.</div>
       <div class="chips" id="pickupGuardChips"></div>
       <div class="aisum" id="pickupGuardStatus"></div>
       <button class="btn ghost" type="button" id="privClear">ABHI SAARI CHAT DELETE KAREIN</button>
@@ -710,7 +725,7 @@ html.wallmode #home{background:rgba(255,255,255,var(--veil,.55))}
       <button class="btn" type="button" id="checkUpdate">UPDATE CHECK KARO</button>
       <div class="hint">Design updates khud download ho jate hain; APK dobara install nahi karna parta. Naya design agli dafa Jarvis khulne par chalta hai.</div>
     </div>
-    <div class="hint" id="setVersion" style="text-align:center;padding-top:6px">FATIMA-TECH Launcher · v4.9</div>
+    <div class="hint" id="setVersion" style="text-align:center;padding-top:6px">FATIMA-TECH Launcher · v5.0</div>
   </div>
   <div class="setsave" id="setSaveBar" hidden><button class="btn" type="button" id="saveSettings">SAVE</button></div>
 </section>
@@ -2211,8 +2226,11 @@ html.wallmode #home{background:rgba(255,255,255,var(--veil,.55))}
     } else if (design === 'Minimal') {
       var lg = g.createLinearGradient(0, 0, 0, H); lg.addColorStop(0, dark ? '#05121B' : '#FFFFFF'); lg.addColorStop(1, A2(dark ? .35 : .18)); g.fillStyle = lg; g.fillRect(0, 0, W, H);
       ring(cx, cy, R * .9, u * .4, .9); ring(cx, cy, R * .9, u * 1.4, .9, null, -Math.PI * .5, Math.PI * .1);
-      g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink; g.font = '800 ' + (u * 8) + 'px Orbitron, sans-serif';
-      g.fillText(S.owner ? firstName().toUpperCase() : 'JARVIS', cx, cy);
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink;
+      var mName = S.owner ? firstName().toUpperCase() : 'JARVIS', mSize = u * 8;
+      g.font = '800 ' + mSize + 'px Orbitron, sans-serif';
+      while (g.measureText(mName).width > R * 1.55 && mSize > u * 3) { mSize -= u * .4; g.font = '800 ' + mSize + 'px Orbitron, sans-serif'; }
+      g.fillText(mName, cx, cy);
       g.fillStyle = A2(1); g.font = '700 ' + (u * 3.2) + 'px Rajdhani, sans-serif'; g.fillText('F A T I M A - T E C H', cx, cy + R * 1.25);
       return cv;
     } else {
@@ -2722,7 +2740,7 @@ html.wallmode #home{background:rgba(255,255,255,var(--veil,.55))}
     $('tlExample').textContent = tlExample();
   }
   /* ---------- Features list & "Kya naya hai" after every update ---------- */
-  var APP_VER = '4.9';
+  var APP_VER = '5.0';
   var FEATURES = [
     ['JARVIS AAWAZ', ['"Jarvis" (ya aap ka rakha naam) bol kar hukum dein — Urdu, Roman Urdu, English, Hindi', 'Apps kholna, naam se call / WhatsApp / SMS, alarm, timer, torch, Google search', 'Contacts aur apps phone ke andar dhoondna ("Ali ka number batao")', 'Sirf wohi karti hai jo kaha; shak ho to "Haan / Nahi" poochti hai', 'Poori baat sun kar kaam; ruk ruk kar bolein to intezar karti hai', 'Doosri apps mein bhi "Hey Jarvis" (Settings → Sunna)']],
     ['AI DIMAGH', ['Sawalon ke jawab: Gemini, Groq, ChatGPT, Claude, DeepSeek, OpenRouter (kai keys, ek band ho to doosri)', 'Jawab bol kar sunati hai (Urdu aurat ki aawaz), chat history save / delete', 'Fast mode: chhote aur tez jawab']],
@@ -2732,6 +2750,7 @@ html.wallmode #home{background:rgba(255,255,255,var(--veil,.55))}
     ['BATTERY', ['Doosri app khulte hi launcher ruk jata hai', 'Battery Saver: 20% se kam par animations band']]
   ];
   var CHANGES = [
+    ['5.0', ['Home par naye rang-birange Quick button: Torch, WhatsApp, Camera, Settings — aik dabane par kaam', 'Ghari ke seconds ab saaf alag dikhte hain, chipke hue nahi', 'Minimal wallpaper par lamba naam ab circle ke andar theek baithta hai', 'Privacy wali tafseel ab Roman Urdu mein hai']],
     ['4.9', ['Update button: naya design download ho jaye to neeche UPDATE KARO button ata hai — dabate hi naya design chal jata hai, app dobara install nahi karni parti, Jarvis band bhi nahi hota']],
     ['4.8', ['Shell update: ab design aur screen updates internet se khud download ho jate hain — APK bar bar install nahi karna parega', 'Settings → About mein UPDATE CHECK KARO button: abhi check karke bata deta hai', 'Net na ho ya download adhoora ho to purana design hi chalta rehta hai, Jarvis band nahi hota']],
     ['4.7', ['Settings → Wallpapers: gallery se apni tasveer Jarvis home ka background banayein (sirf isi phone par rehti hai, phone ka wallpaper nahi badalta)', 'Har phone ka apna data: doosre phone par lagayein to wahan ki settings, chat aur wallpaper alag rahenge', 'Hifazat behtar: Jarvis ke andar bahar ki website nahi khul sakti, aur build ke waqt mohar (signing key) ki jaanch khud hoti hai']],
@@ -2919,6 +2938,11 @@ html.wallmode #home{background:rgba(255,255,255,var(--veil,.55))}
   window.onUiUpdateReady = function (ver) { $('updateBarTitle').textContent = 'Jarvis ka naya design (v' + ver + ') aa gaya hai'; $('updateBar').style.display = 'flex'; };
   $('updateNowBtn').addEventListener('click', function () { $('updateBar').style.display = 'none'; toast('Update lag raha hai…'); if (A) bridge('applyUiUpdate'); });
   $('updateLaterBtn').addEventListener('click', function () { $('updateBar').style.display = 'none'; toast('Theek hai — agli dafa khulne par naya design chalega.'); });
+  var qaTorchOn = false;
+  $('qaTorch').addEventListener('click', function () { qaTorchOn = !qaTorchOn; var ok = A ? bridge('torch', qaTorchOn) : true; if (!ok) { qaTorchOn = !qaTorchOn; toast('Is phone ki torch nahi chali.'); } else toast(qaTorchOn ? 'Torch on' : 'Torch band'); });
+  $('qaWhats').addEventListener('click', function () { var a = findBy(['whatsapp']); if (a && A) bridge('launch', a.pkg); else if (A) toast('WhatsApp is phone par nahi mila.'); else toast('WhatsApp (preview)'); });
+  $('qaCamera').addEventListener('click', function () { var a = findBy(['camera']); if (a && A) bridge('launch', a.pkg); else if (A) toast('Camera app nahi mili.'); else toast('Camera (preview)'); });
+  $('qaSettings').addEventListener('click', function () { openSettings(); });
 
   function syncTlLs() { if (A) bridge('setTlLockScreen', !!(S.tlOn && S.owner && S.tlLs)); }
   $('tlLsAllow').addEventListener('click', function () { if (A) bridge('askOverlay'); });
